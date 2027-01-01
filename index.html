@@ -1,165 +1,187 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TrimBill — Cut Wasted Klaviyo Billing on Shopify</title>
-<meta name="description" content="Audit inactive Klaviyo profiles, protect VIP and seasonal Shopify buyers with GraphQL LTV checks, export a dated backup CSV, and avoid billing-cliff jumps.">
-<link rel="icon" type="image/png" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<title>TrimBill — Klaviyo Cost Guard for Shopify</title>
+<meta name="description" content="Stop paying Klaviyo billing-cliff jumps for inactive profiles. Protect VIP Shopify buyers, export a dated backup CSV, and lower your bill safely.">
+<link rel="icon" type="image/png" href="/assets/icon.png"><link rel="stylesheet" href="/assets/site.css">
 <style>
-.hero{position:relative;padding:72px 0 44px;text-align:center;overflow:hidden}
-.orb{position:absolute;border-radius:999px;filter:blur(100px);opacity:.26;pointer-events:none;will-change:transform}
-.orb1{width:460px;height:460px;background:#34d399;top:-160px;left:-120px}.orb2{width:380px;height:380px;background:#0d9488;bottom:-120px;right:-90px}
-h1{font-size:clamp(34px,5.6vw,58px);line-height:1.06;letter-spacing:-.03em;max-width:860px;margin:16px auto}
-.lead{color:var(--muted);font-size:18px;max-width:660px;margin:0 auto 26px}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
-.app-frame{max-width:880px;margin:0 auto;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.45);will-change:transform}
-.tabs{display:flex;gap:6px;padding:12px 14px;background:#091814;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:1px solid transparent;cursor:pointer;white-space:nowrap}
-.tab.active{background:var(--card2);color:var(--accent);border-color:rgba(52,211,153,.35)}
-.tab-body{padding:22px;display:none}.tab-body.active{display:block}
-.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.mini-kpi{background:#091814;border:1px solid var(--line);border-radius:12px;padding:14px}
-.mini-kpi strong{font-size:24px;display:block;color:var(--ink)}
-.mini-kpi.win strong{color:var(--accent)}
-.steps{display:grid;gap:18px;margin-top:26px}
-.step-card{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start}
-.step-num{font-size:13px;font-weight:800;color:var(--accent);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);border-radius:10px;padding:10px;text-align:center}
+.hero{padding:64px 0 36px;text-align:center;position:relative;background:radial-gradient(circle at 18% 12%,rgba(52,211,153,.14),transparent 42%),radial-gradient(circle at 82% 18%,rgba(16,185,129,.10),transparent 38%)}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.03em;max-width:820px;margin:16px auto 14px}
+.lead{color:var(--muted);font-size:18px;max-width:650px;margin:0 auto 26px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.float-wrap{position:relative;max-width:1020px;margin:44px auto 0}
+.float-tag{position:absolute;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(17,24,39,.08);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;z-index:5;will-change:transform}
+.ft1{top:-18px;left:18px;color:var(--green)}.ft2{top:34px;right:16px;color:var(--amber)}
+.mock{background:#f1f2f4;border:1px solid #d9dde3;border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(17,24,39,.11);text-align:left}
+.mock-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);gap:10px}
+.mock-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.mock-title img{width:22px;height:22px;border-radius:5px}
+.mock-body{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;padding:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.kpi-box{border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi-box strong{display:block;font-size:22px;margin:2px 0}
+.save-box{background:var(--green-bg);border:1px solid var(--green-line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.save-box strong{color:var(--green);font-size:24px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.badge-ok{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--green-bg);color:var(--green);font-weight:600;font-size:11px}
+.badge-warn{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--amber-bg);color:var(--amber);font-weight:600;font-size:11px}
+.sup-btn{padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:600;cursor:pointer}
+.sup-btn:hover{background:#f3f4f6}.sup-btn:disabled{opacity:.45;cursor:default}
+section{padding:64px 0}h2{font-size:clamp(26px,3.5vw,36px);letter-spacing:-.02em;margin:0 0 10px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
-.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.big-num{font-size:40px;font-weight:800;color:var(--accent);line-height:1.1}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:600;cursor:pointer}
-section{padding:64px 0}
-h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;margin:0 0 10px}
-@media(max-width:720px){.kpi-row,.calc-grid,.step-card{grid-template-columns:1fr}}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:22px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--green)}
+.bar-wrap{margin-top:14px;display:grid;gap:8px}.bar-track{height:12px;border-radius:999px;background:#e5e7eb;overflow:hidden}.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}
+@media(max-width:860px){.mock-body,.calc-grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.float-tag{display:none}}
 </style></head><body>
 <nav><div class="nav-in">
-  <a class="brand" href="/"><img src="/assets/icon.png" alt="TrimBill icon">TrimBill</a>
+  <a class="brand" href="/"><img src="/assets/icon.png" alt="TrimBill">TrimBill</a>
   <div class="nav-links">
-    <a class="hide-sm" href="/#how">How It Works</a>
+    <a class="hide-sm" href="/#preview">App Preview</a>
     <a class="hide-sm" href="/#calculator">Calculator</a>
-    <a href="/blog/">Daily SEO Blog</a>
-    <a class="hide-sm" href="/#support">Support</a>
-    <a class="btn" href="mailto:carl@opengtm.online?subject=TrimBill%20Free%20Klaviyo%20Audit">Get Free Audit</a>
+    <a class="hide-sm" href="/#pricing">Pricing</a>
+    <a href="/blog/">Blog</a>
+    <a class="btn" href="mailto:carl@trimbill.online?subject=TrimBill%20Free%20Klaviyo%20Audit">Get Free Audit</a>
   </div>
 </div></nav>
-<header class="hero"><div class="orb orb1" data-speed="0.16"></div><div class="orb orb2" data-speed="-0.12"></div><div class="wrap">
-  <span class="badge">LIVE ON RENDER + SHOPIFY &middot; NOW ONBOARDING BETA STORES</span>
-  <h1>Stop paying Klaviyo for profiles that never open or buy.</h1>
-  <p class="lead">TrimBill audits inactive profiles, protects VIP &amp; seasonal Shopify buyers via real GraphQL LTV checks, exports a dated backup CSV, and walks you through Klaviyo auto-downgrade.</p>
+<header class="hero"><div class="wrap">
+  <span class="pill">Live Shopify Embedded App &middot; Now Onboarding Beta Stores</span>
+  <h1>Stop overpaying Klaviyo for inactive profiles.</h1>
+  <p class="lead">TrimBill lives right inside your Shopify Admin. Audit inactive contacts, protect VIP and seasonal buyers with real GraphQL LTV checks, download a backup CSV, and lower your billing tier safely.</p>
   <div class="ctas">
-    <a class="btn" href="mailto:carl@opengtm.online?subject=TrimBill%20Free%20Billing%20Audit">Get a Free Billing Waste Audit</a>
-    <a class="btn btn-ghost" href="/blog/">Read Daily SEO Blog</a>
+    <a class="btn" href="mailto:carl@trimbill.online?subject=TrimBill%20Free%20Billing%20Audit">Get a Free Waste Audit</a>
+    <a class="btn btn-ghost" href="#calculator">Calculate Your Savings</a>
   </div>
-  <div class="app-frame" data-speed="0.04">
-    <div class="tabs">
-      <button class="tab active" data-tab="t1">1. Live Audit</button>
-      <button class="tab" data-tab="t2">2. VIP LTV Shield</button>
-      <button class="tab" data-tab="t3">3. Backup CSV</button>
-      <button class="tab" data-tab="t4">4. Safe Suppression</button>
-    </div>
-    <div id="t1" class="tab-body active">
-      <div class="muted">TrimBill &mdash; Live Klaviyo API (2026-10-15)</div>
-      <div class="kpi-row">
-        <div class="mini-kpi"><span class="muted">Active Profiles</span><strong>15,000</strong><span class="muted">Current tier: $350/mo</span></div>
-        <div class="mini-kpi"><span class="muted">Suppressible Inactive</span><strong>3,300</strong><span class="muted">180+ days unengaged</span></div>
-        <div class="mini-kpi win"><span class="muted">Est. Savings</span><strong>$150/mo</strong><span class="muted">$1,800/year saved</span></div>
+  <div id="preview" class="float-wrap">
+    <div class="float-tag ft1" data-speed="0.08">&#10003; VIP LTV Protected</div>
+    <div class="float-tag ft2" data-speed="-0.06">&#9888; Cliff Alert: +$200/mo jump avoided</div>
+    <div class="mock">
+      <div class="mock-bar">
+        <div class="mock-title"><img src="/assets/icon.png" alt="TrimBill">TrimBill &mdash; Klaviyo Cost Guard</div>
+        <button id="demoRun" class="btn" style="padding:7px 14px;font-size:12.5px">Run Billing Waste Audit</button>
       </div>
-      <div class="muted">AI Executive Summary (Groq &rarr; Gemini failover): Drops your store below the 15,000-profile billing cliff safely while keeping high-LTV buyers untouched.</div>
-    </div>
-    <div id="t2" class="tab-body">
-      <strong>Shopify GraphQL Admin API Protection</strong>
-      <p class="muted">Before flagging any email as suppressible, TrimBill checks real Shopify customer <code>amountSpent</code> and <code>lastOrder</code> dates. VIPs above your LTV threshold and seasonal buyers stay protected automatically.</p>
-    </div>
-    <div id="t3" class="tab-body">
-      <strong>Dated Backup CSV Before Any Change</strong>
-      <p class="muted">One click exports every flagged profile, reason, and last-event date to a dated CSV snapshot so you keep a permanent audit trail before suppressing a single contact.</p>
-    </div>
-    <div id="t4" class="tab-body">
-      <strong>Bulk Suppression + Auto-Downgrade Checklist</strong>
-      <p class="muted">Submits clean suppression batches to Klaviyo&rsquo;s bulk API (100 profiles/request) and guides you through enabling profile auto-downgrade so the smaller count shows up on your invoice.</p>
+      <div class="mock-body">
+        <div class="panel">
+          <strong style="font-size:13.5px">Interactive Preview (click Suppress or toggle VIP shield)</strong>
+          <div class="kpis">
+            <div class="kpi-box"><span class="muted" style="font-size:12px">Active Profiles</span><strong id="mActive">15,000</strong><span class="muted" style="font-size:11px">Source: LIVE</span></div>
+            <div class="kpi-box"><span class="muted" style="font-size:12px">Current Est. Bill</span><strong id="mCur">$350/mo</strong><span style="font-size:11px;color:var(--amber)">At cliff edge</span></div>
+            <div class="kpi-box"><span class="muted" style="font-size:12px">After Cleaning</span><strong id="mAfter">$200/mo</strong><span class="muted" style="font-size:11px" id="mSub">2 VIPs kept</span></div>
+          </div>
+          <div class="save-box"><div style="font-size:12px;color:var(--green);font-weight:600">Est. Monthly Savings</div><strong id="mSave">$150/mo</strong><div id="mYear" style="font-size:12px;color:var(--muted)">$1,800/year saved</div></div>
+          <label style="font-size:12.5px;display:flex;gap:8px;align-items:center;cursor:pointer"><input id="vipToggle" type="checkbox" checked> Protect seasonal &amp; high-LTV buyers ($100+)</label>
+          <table class="tbl"><thead><tr><th>Email</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="demoRows"></tbody></table>
+        </div>
+        <div style="display:grid;gap:12px;align-content:start">
+          <div class="panel"><strong style="font-size:13px">Auto-Downgrade Checklist</strong><ul style="padding-left:18px;margin:8px 0 0;font-size:12.5px;color:var(--muted)"><li>Suppressing profiles alone does NOT automatically lower your bill.</li><li>Disable auto-upgrade for email sends in Klaviyo Billing.</li><li>Enable profile auto-downgrade before renewal.</li><li>Always download your backup CSV first.</li></ul></div>
+          <div class="panel"><strong style="font-size:13px">Recent Suppression Jobs</strong><p id="demoLog" class="muted" style="margin:6px 0 0;font-size:12px">No suppression runs logged in preview yet.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </div></header>
-<section id="how" class="wrap reveal">
-  <h2>Scroll through the full safety pipeline</h2>
-  <div class="steps">
-    <div class="card step-card"><div class="step-num">01</div><div><strong>Connect Klaviyo in Read-First Mode</strong><p class="muted" style="margin:4px 0 0">Paste a scoped Klaviyo private key, set your inactive window (90/180/365 days), and choose your minimum VIP LTV protection threshold.</p></div></div>
-    <div class="card step-card"><div class="step-num">02</div><div><strong>Cross-Check Real Shopify Buyers</strong><p class="muted" style="margin:4px 0 0">TrimBill pulls customer LTV and recent orders straight from Shopify GraphQL so profitable repeat or seasonal customers are never suppressed by mistake.</p></div></div>
-    <div class="card step-card"><div class="step-num">03</div><div><strong>Download Backup CSV &amp; Review Every Row</strong><p class="muted" style="margin:4px 0 0">Inspect every flagged email with its reason, last event, and status. Suppress one row manually or run approved bulk batches.</p></div></div>
-    <div class="card step-card"><div class="step-num">04</div><div><strong>Lower the Actual Klaviyo Bill</strong><p class="muted" style="margin:4px 0 0">Suppressing profiles alone does not auto-lower Klaviyo&rsquo;s tier. Our built-in checklist walks you through enabling auto-downgrade before renewal.</p></div></div>
-  </div>
-</section>
 <section class="wrap reveal">
-  <h2>Why merchants switch from spreadsheets</h2>
+  <h2>Built to feel right inside Shopify</h2>
   <div class="g3">
-    <div class="card"><strong style="font-size:22px;color:var(--accent)">$0</strong><br><strong>Free Waste Audit</strong><p class="muted">See your exact billing-cliff savings before paying anything.</p></div>
-    <div class="card"><strong style="font-size:22px;color:var(--accent)">100%</strong><br><strong>VIPs Protected</strong><p class="muted">Real Shopify LTV &amp; recent order checks run before suppression.</p></div>
-    <div class="card"><strong style="font-size:22px;color:var(--accent)">CSV</strong><br><strong>Always Backed Up</strong><p class="muted">Dated backup export built into every single run.</p></div>
+    <div class="card"><strong>GraphQL VIP Shield</strong><p class="muted">Checks real Shopify customer <code>amountSpent</code> and <code>lastOrder</code> before flagging any email.</p></div>
+    <div class="card"><strong>Backup CSV First</strong><p class="muted">Exports a dated snapshot on every audit before touching a single live Klaviyo contact.</p></div>
+    <div class="card"><strong>AI Executive Summary</strong><p class="muted">Clear 2-sentence plain-English recap with automatic Groq &rarr; Gemini &rarr; deterministic failover.</p></div>
   </div>
 </section>
 <section id="calculator" class="wrap reveal">
-  <h2>Estimate your Klaviyo savings</h2>
+  <h2>How much could your store save?</h2>
   <div class="card calc-grid" style="margin-top:18px">
     <div>
-      <label class="muted">Active profiles: <strong id="pVal" style="color:var(--ink)">15,000</strong></label>
+      <label class="muted">Active Klaviyo profiles: <strong id="pVal" style="color:var(--ink)">15,000</strong></label>
       <input id="profiles" type="range" min="5000" max="50000" step="1000" value="15000">
       <label class="muted" style="display:block;margin-top:16px">Inactive profiles (%): <strong id="iVal" style="color:var(--ink)">22%</strong></label>
       <input id="inactive" type="range" min="5" max="40" step="1" value="22">
+      <div class="bar-wrap">
+        <div class="muted" style="font-size:12px">Current bill: <strong id="cLabel">$350/mo</strong></div>
+        <div class="bar-track"><div id="barCur" class="bar-fill" style="width:60%;background:#d97706"></div></div>
+        <div class="muted" style="font-size:12px">After TrimBill cleanup: <strong id="nLabel">$200/mo</strong></div>
+        <div class="bar-track"><div id="barNew" class="bar-fill" style="width:35%;background:#059669"></div></div>
+      </div>
     </div>
-    <div><div class="muted">Projected Monthly Savings</div><div id="saveMo" class="big-num">$150/mo</div><div id="saveDetail" class="muted"></div></div>
+    <div style="background:var(--green-bg);border:1px solid var(--green-line);border-radius:14px;padding:22px">
+      <div style="font-size:13px;font-weight:600;color:var(--green)">Estimated Savings</div>
+      <div id="saveMo" style="font-size:44px;font-weight:800;color:var(--green);line-height:1.1;margin:6px 0">$150/mo</div>
+      <div id="saveDetail" class="muted"></div>
+    </div>
   </div>
 </section>
 <section id="pricing" class="wrap reveal">
-  <h2>Simple, predictable pricing</h2>
+  <h2>Simple, transparent pricing</h2>
   <div class="g4">
-    <div class="card"><strong>Free Audit</strong><div style="font-size:30px;font-weight:800;margin:8px 0">$0</div><p class="muted">Billing-cliff audit &amp; backup CSV preview.</p></div>
-    <div class="card" style="border-color:var(--accent)"><strong>Starter</strong><div style="font-size:30px;font-weight:800;margin:8px 0">$29<span class="muted">/mo</span></div><p class="muted">Up to 10,000 active profiles &amp; VIP shield.</p></div>
+    <div class="card"><strong>Free Audit</strong><div style="font-size:30px;font-weight:800;margin:8px 0">$0</div><p class="muted">Waste audit + backup CSV preview.</p></div>
+    <div class="card" style="border-color:var(--green)"><strong>Starter</strong><div style="font-size:30px;font-weight:800;margin:8px 0">$29<span class="muted">/mo</span></div><p class="muted">Up to 10,000 active profiles &amp; VIP shield.</p></div>
     <div class="card"><strong>Growth</strong><div style="font-size:30px;font-weight:800;margin:8px 0">$59<span class="muted">/mo</span></div><p class="muted">Up to 35,000 active profiles &amp; bulk cleanup.</p></div>
     <div class="card"><strong>Agency</strong><div style="font-size:30px;font-weight:800;margin:8px 0">$129<span class="muted">/mo</span></div><p class="muted">Multi-store audits &amp; client savings reports.</p></div>
   </div>
 </section>
 <section id="support" class="wrap reveal">
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;border-color:rgba(52,211,153,.4)">
-    <div style="max-width:600px"><h2 style="margin:0 0 6px">Support, Sponsor &amp; Partner</h2><p class="muted" style="margin:0">Want to support TrimBill&rsquo;s Shopify App Store launch, sponsor development, or partner as a Klaviyo retention agency? Back us via Paystack or reach out directly.</p></div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;background:#fff">
+    <div style="max-width:590px"><h2 style="margin:0 0 6px">Support, Sponsor &amp; Partner</h2><p class="muted" style="margin:0">Back TrimBill&rsquo;s public Shopify App Store launch via Paystack, sponsor ongoing development, or partner as a Shopify/Klaviyo retention agency.</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn" href="https://paystack.shop/pay/trimbill" target="_blank" rel="noopener">Support via Paystack</a>
-      <a class="btn btn-ghost" href="mailto:carl@opengtm.online?subject=TrimBill%20Partner%20%2F%20Sponsor">Sponsor / Partner</a>
+      <a class="btn btn-green" href="https://paystack.shop/pay/supporttrimbill" target="_blank" rel="noopener">Support via Paystack</a>
+      <a class="btn btn-ghost" href="mailto:carl@trimbill.online?subject=TrimBill%20Partner%20%2F%20Sponsor">Partner / Sponsor</a>
     </div>
   </div>
 </section>
 <section class="narrow reveal">
-  <h2>Straight answers before you install</h2>
-  <details open><summary>Does suppressing profiles automatically lower my Klaviyo bill?</summary><p class="muted">No &mdash; Klaviyo requires enabling profile auto-downgrade (or manually stepping down your tier) before renewal. TrimBill includes the exact checklist right inside the app.</p></details>
-  <details><summary>Will TrimBill accidentally suppress repeat or seasonal VIP buyers?</summary><p class="muted">No. TrimBill checks real Shopify customer LTV and recent order dates via GraphQL before flagging any email for suppression, and exports a dated backup CSV first.</p></details>
-  <details><summary>How do I install TrimBill while it is in manual beta?</summary><p class="muted">Request a free audit by email and I&rsquo;ll send a single-store custom Shopify install link while we finalize the public Shopify App Store listing.</p></details>
+  <h2>Frequently asked questions</h2>
+  <details open><summary>Does suppressing profiles automatically lower my Klaviyo bill?</summary><p class="muted">No &mdash; Klaviyo requires enabling profile auto-downgrade before renewal. TrimBill includes the exact checklist right inside your dashboard.</p></details>
+  <details><summary>How are VIP and seasonal buyers protected?</summary><p class="muted">TrimBill checks real Shopify customer LTV and recent order dates via GraphQL before flagging any profile, and exports a dated backup CSV first.</p></details>
+  <details><summary>How do I get beta access today?</summary><p class="muted">Email <a href="mailto:carl@trimbill.online">carl@trimbill.online</a> for a free billing waste audit and single-store Shopify install link.</p></details>
   <div class="author">
   <div class="avatar">CG</div>
   <div>
     <strong style="font-size:16px">Built by Carl Grant-Acquah</strong>
-    <p class="muted" style="margin:6px 0">Independent builder based in Accra, Ghana. I build TrimBill and OpenGTM so lean founders and Shopify brands stop overpaying for bloated SaaS bills and grow faster with transparent automation.</p>
+    <p class="muted" style="margin:5px 0">Independent builder in Accra, Ghana. I build TrimBill to help Shopify + Klaviyo merchants cut wasted profile billing safely without losing high-LTV buyers.</p>
     <div class="author-links">
-      <a href="https://opengtm.online" target="_blank" rel="noopener">OpenGTM</a>
+      <a href="mailto:carl@trimbill.online">carl@trimbill.online</a>
       <a href="https://github.com/CarlGrantAcquah" target="_blank" rel="noopener">GitHub</a>
       <a href="https://x.com/PapaCarl2" target="_blank" rel="noopener">X (@PapaCarl2)</a>
-      <a href="mailto:carl@opengtm.online">carl@opengtm.online</a>
-      <a href="/blog/">Daily SEO Blog</a>
+      <a href="https://paystack.shop/pay/supporttrimbill" target="_blank" rel="noopener">Support via Paystack</a>
+      <a href="/blog/">Daily Blog</a>
     </div>
   </div>
 </div>
 </section>
 <footer><div class="foot-in">
   <span>&copy; 2027 TrimBill &middot; Built for Shopify + Klaviyo merchants</span>
-  <span><a href="/blog/">Blog</a> &middot; <a href="https://trimbill-shopify.onrender.com/privacy">Privacy</a> &middot; <a href="https://trimbill-shopify.onrender.com/support">Support</a> &middot; <a href="mailto:carl@opengtm.online">Email</a></span>
+  <span><a href="/blog/">Blog</a> &middot; <a href="https://trimbill-shopify.onrender.com/privacy">Privacy</a> &middot; <a href="https://trimbill-shopify.onrender.com/support">Support</a> &middot; <a href="mailto:carl@trimbill.online">carl@trimbill.online</a></span>
 </div></footer>
 <script>
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.tab-body").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+const sample=[
+  {email:"vip.buyer@example.com",reason:"LTV $420 · Last order 12d ago",vip:true,sup:false},
+  {email:"holiday.gift@example.com",reason:"Seasonal repeat · LTV $180",vip:true,sup:false},
+  {email:"cold.lead1@example.com",reason:"No activity 240+ days",vip:false,sup:false},
+  {email:"stale.promo@example.com",reason:"No activity 310+ days",vip:false,sup:false}
+];
+const vipT=document.getElementById("vipToggle"),tb=document.getElementById("demoRows"),logEl=document.getElementById("demoLog");
+function renderMock(){
+  const protect=vipT.checked;let supCount=0,kept=0;
+  tb.innerHTML=sample.map((r,i)=>{
+    if(r.sup)supCount++;const isProt=protect&&r.vip;if(isProt)kept++;
+    const st=r.sup?"<span class=\"badge-warn\">Suppressed</span>":isProt?"<span class=\"badge-ok\">Protected</span>":"<span class=\"badge-warn\">Flagged</span>";
+    return "<tr><td>"+r.email+"</td><td class=\"muted\" style=\"font-size:11.5px\">"+r.reason+"</td><td>"+st+"</td><td><button class=\"sup-btn\" data-i=\""+i+"\" "+(r.sup||isProt?"disabled":"")+">"+(r.sup?"Done":"Suppress")+"</button></td></tr>";
+  }).join("");
+  document.getElementById("mSub").textContent=kept+" VIPs kept";
+  document.getElementById("mActive").textContent=(15000-supCount*1650).toLocaleString();
+  if(supCount>0)logEl.textContent="Preview: "+supCount+" row(s) suppressed · backup CSV ready.";
+  tb.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{sample[+b.dataset.i].sup=true;renderMock();});
+}
+vipT.onchange=renderMock;renderMock();
+document.getElementById("demoRun").onclick=()=>{const b=document.getElementById("demoRun");b.textContent="Audit Complete!";setTimeout(()=>b.textContent="Run Billing Waste Audit",1400);};
 const tiers=[[250,0],[500,20],[1000,30],[2500,60],[5000,100],[10000,150],[11000,200],[15000,350],[25000,400],[35000,560],[50000,720],[75000,1080]];
 const billFor=n=>{for(const[c,p]of tiers)if(n<=c)return p;return 1080};
 const pEl=document.getElementById("profiles"),iEl=document.getElementById("inactive");
-function calc(){const p=+pEl.value,pct=+iEl.value,after=Math.round(p*(1-pct/100)),cur=billFor(p),next=billFor(after),s=Math.max(0,cur-next);document.getElementById("pVal").textContent=p.toLocaleString();document.getElementById("iVal").textContent=pct+"%";document.getElementById("saveMo").textContent="$"+s+"/mo";document.getElementById("saveDetail").textContent="$"+(s*12).toLocaleString()+"/year saved dropping from "+p.toLocaleString()+" to "+after.toLocaleString()+" active profiles ($"+cur+" -> $"+next+"/mo)."}
-pEl.addEventListener("input",calc);iEl.addEventListener("input",calc);calc();
+function calc(){const p=+pEl.value,pct=+iEl.value,after=Math.round(p*(1-pct/100)),cur=billFor(p),next=billFor(after),s=Math.max(0,cur-next);document.getElementById("pVal").textContent=p.toLocaleString();document.getElementById("iVal").textContent=pct+"%";document.getElementById("cLabel").textContent="$"+cur+"/mo";document.getElementById("nLabel").textContent="$"+next+"/mo";document.getElementById("barCur").style.width=Math.min(100,(cur/1080)*100)+"%";document.getElementById("barNew").style.width=Math.min(100,(next/1080)*100)+"%";document.getElementById("saveMo").textContent="$"+s+"/mo";document.getElementById("saveDetail").textContent="$"+(s*12).toLocaleString()+"/year saved dropping from "+p.toLocaleString()+" to "+after.toLocaleString()+" active profiles."}
+pEl.oninput=calc;iEl.oninput=calc;calc();
 window.addEventListener("scroll",()=>{const y=window.scrollY;document.querySelectorAll("[data-speed]").forEach(el=>el.style.transform="translateY("+(y*parseFloat(el.dataset.speed))+"px)")},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.1});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script></body></html>
