@@ -4,7 +4,7 @@
 <meta name="description" content="Stop paying Klaviyo billing-cliff jumps for inactive profiles. Protect VIP Shopify buyers, export a dated backup CSV, and lower your bill safely.">
 <link rel="icon" type="image/png" href="/assets/icon.png"><link rel="stylesheet" href="/assets/site.css">
 <style>
-.hero{padding:64px 0 36px;text-align:center;position:relative;background:radial-gradient(circle at 18% 12%,rgba(52,211,153,.14),transparent 42%),radial-gradient(circle at 82% 18%,rgba(16,185,129,.10),transparent 38%)}
+.hero{padding:52px 0 28px;text-align:center;position:relative;background:radial-gradient(circle at 18% 12%,rgba(52,211,153,.14),transparent 42%),radial-gradient(circle at 82% 18%,rgba(16,185,129,.10),transparent 38%)}
 h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.03em;max-width:820px;margin:16px auto 14px}
 .lead{color:var(--muted);font-size:18px;max-width:650px;margin:0 auto 26px}
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -28,7 +28,7 @@ h1{font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.03em;max-w
 .badge-warn{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--amber-bg);color:var(--amber);font-weight:600;font-size:11px}
 .sup-btn{padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:600;cursor:pointer}
 .sup-btn:hover{background:#f3f4f6}.sup-btn:disabled{opacity:.45;cursor:default}
-section{padding:64px 0}h2{font-size:clamp(26px,3.5vw,36px);letter-spacing:-.02em;margin:0 0 10px}
+section{padding:44px 0}h2{font-size:clamp(26px,3.5vw,36px);letter-spacing:-.02em;margin:0 0 10px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:22px}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
@@ -97,8 +97,8 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
     <div>
       <label class="muted">Active Klaviyo profiles: <strong id="pVal" style="color:var(--ink)">15,000</strong></label>
       <input id="profiles" type="range" min="5000" max="50000" step="1000" value="15000">
-      <label class="muted" style="display:block;margin-top:16px">Inactive profiles (%): <strong id="iVal" style="color:var(--ink)">22%</strong></label>
-      <input id="inactive" type="range" min="5" max="40" step="1" value="22">
+      <label class="muted" style="display:block;margin-top:16px">Inactive profiles (%): <strong id="iVal" style="color:var(--ink)">35%</strong></label>
+      <input id="inactive" type="range" min="5" max="40" step="1" value="35">
       <div class="bar-wrap">
         <div class="muted" style="font-size:12px">Current bill: <strong id="cLabel">$350/mo</strong></div>
         <div class="bar-track"><div id="barCur" class="bar-fill" style="width:60%;background:#d97706"></div></div>
@@ -137,7 +137,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
   <details><summary>How are VIP and seasonal buyers protected?</summary><p class="muted">TrimBill checks real Shopify customer LTV and recent order dates via GraphQL before flagging any profile, and exports a dated backup CSV first.</p></details>
   <details><summary>How do I get beta access today?</summary><p class="muted">Email <a href="mailto:carl@trimbill.online">carl@trimbill.online</a> for a free billing waste audit and single-store Shopify install link.</p></details>
   <div class="author">
-  <div class="avatar">CG</div>
+  <img src="/assets/author.png" alt="Carl Grant-Acquah" style="width:54px;height:54px;border-radius:14px;object-fit:cover;flex-shrink:0;border:1px solid var(--line)">
   <div>
     <strong style="font-size:16px">Built by Carl Grant-Acquah</strong>
     <p class="muted" style="margin:5px 0">Independent builder in Accra, Ghana. I build TrimBill to help Shopify + Klaviyo merchants cut wasted profile billing safely without losing high-LTV buyers.</p>
