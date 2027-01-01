@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "klaviyo-active-profiles-pricing",
+    "title": "Klaviyo Active Profiles Pricing: How to Avoid Surprise Billing Cliffs",
+    "summary": "A breakdown of Klaviyo active-profile tier jumps and how Shopify stores stay below the next cliff without suppressing high-LTV buyers."
+  },
+  {
+    "slug": "klaviyo-auto-downgrade-guide",
+    "title": "Klaviyo Auto-Downgrade Guide: Make Sure Cleaned Profiles Lower Your Bill",
+    "summary": "Why suppressing unengaged contacts alone does not reduce your Klaviyo invoice and the exact billing toggle steps to fix it."
+  },
+  {
+    "slug": "shopify-klaviyo-list-cleaning",
+    "title": "Shopify Klaviyo List Cleaning: Protect Seasonal & VIP Buyers First",
+    "summary": "How to cross-check real Shopify LTV and recent orders before suppressing inactive Klaviyo subscribers."
+  },
+  {
+    "slug": "klaviyo-profile-suppression-guide",
+    "title": "Klaviyo Profile Suppression Guide: Bulk API vs. Manual Cleanup",
+    "summary": "How to suppress dormant contacts safely with a dated backup CSV and track bulk suppression job IDs."
+  },
+  {
+    "slug": "how-to-avoid-klaviyo-billing-jump",
+    "title": "How to Avoid a Surprise Klaviyo Billing Jump Before Renewal",
+    "summary": "A simple pre-renewal checklist for Shopify stores approaching a higher Klaviyo active-profile pricing tier."
+  },
+  {
+    "slug": "klaviyo-unengaged-segment-rules",
+    "title": "Klaviyo Unengaged Segment Rules for Shopify Stores (90, 180, 365 Days)",
+    "summary": "Choosing the safest inactivity window so you cut billing waste without harming repeat seasonal revenue."
+  }
+]
