@@ -14,7 +14,7 @@ nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-fi
 .btn:hover{transform:translateY(-1px);background:#1f2937}
 .btn-green{background:var(--green);border-color:var(--green);color:#fff}.btn-green:hover{background:#047857}
 .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-ghost:hover{background:#f9fafb}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
 .muted{color:var(--muted);font-size:14px}
 .author{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0}
@@ -26,7 +26,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;color:var
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}.reveal.in{opacity:1;transform:none}
 @media(max-width:740px){.nav-links .hide-sm{display:none}.author{flex-direction:column}}
 
-.author-pro{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:32px auto 0;max-width:1100px}
+.author-pro{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:52px auto 0;max-width:1100px}
 .author-pro img{width:76px;height:76px;border-radius:999px;object-fit:cover;flex-shrink:0;border:2px solid var(--green-line)}
 .apills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .apill{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#f3f4f6;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600}
